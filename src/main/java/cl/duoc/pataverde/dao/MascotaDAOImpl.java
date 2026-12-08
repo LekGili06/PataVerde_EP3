@@ -42,7 +42,7 @@ public class MascotaDAOImpl implements MascotaDAO {
                 mascotas.add(crearMascota(rs));
             }
             return mascotas;
-        } catch (SQLException e) {
+        } catch (SQLException | IllegalArgumentException e) {
             throw new PersistenciaException(
                     "No fue posible obtener las mascotas: " + e.getMessage(), e);
         }
